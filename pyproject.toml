@@ -1,0 +1,35 @@
+[build-system]
+requires = ["setuptools>=68.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "clinical-readmission-ai-governance-platform"
+version = "1.0.0"
+description = "Real-data EU AI Act Annex III clinical readmission governance platform on 101,766 hospital encounters (UCI #296, CC BY 4.0)."
+readme = "README.md"
+license = { text = "MIT" }
+authors = [{ name = "Alejandro Montejo de Luna" }]
+requires-python = ">=3.11"
+dependencies = [
+    "numpy>=1.26",
+    "pydantic>=2.6",
+    "fastapi>=0.110",
+    "uvicorn>=0.27",
+    "matplotlib>=3.8",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.0",
+    "httpx>=0.27",
+]
+
+[project.scripts]
+clin-ai = "clinical_ai_platform.cli.main:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"

@@ -1,0 +1,1118 @@
+{
+  "seed": 2026,
+  "dataset_name": "Diabetes 130-US Hospitals (Strack et al., 2014, UCI #296, CC BY 4.0)",
+  "dataset_sha256": "b842d3e7f3e3b04449512a36c94276f4d278f1f085f6da019578ea33e38ed5bc",
+  "synthetic_rows": 0,
+  "n_bronze_encounters": 101766,
+  "n_quarantine": 2426,
+  "n_silver_eligible": 99340,
+  "n_train": 59814,
+  "n_cal": 19781,
+  "n_test": 19745,
+  "sql_assertions": [
+    {
+      "assertion": "bronze_rows_101766",
+      "passed": true,
+      "observed": 101766
+    },
+    {
+      "assertion": "quarantine_exact_partition",
+      "passed": true,
+      "observed": 2426
+    },
+    {
+      "assertion": "zero_expired_hospice_in_silver",
+      "passed": true,
+      "observed": 0
+    },
+    {
+      "assertion": "zero_patient_overlap_splits",
+      "passed": true,
+      "observed": 0
+    },
+    {
+      "assertion": "index_view_unique_patients",
+      "passed": true,
+      "observed": 69987
+    },
+    {
+      "assertion": "zero_variance_drugs_excluded",
+      "passed": true,
+      "observed": "1,1"
+    },
+    {
+      "assertion": "prevalence_bias_multi_vs_index_gt_2pp",
+      "passed": true,
+      "observed": 2.41
+    },
+    {
+      "assertion": "protected_demographics_excluded_from_features",
+      "passed": true,
+      "observed": true
+    }
+  ],
+  "cohort_stats": {
+    "n_bronze": 101766,
+    "n_quarantine": 2426,
+    "n_silver": 99340,
+    "n_index_patients": 69987,
+    "quarantine_by_reason": {
+      "EXPIRED_OR_HOSPICE": 2423,
+      "UNKNOWN_GENDER": 3
+    },
+    "all_encounters_rate_pct": 11.39,
+    "index_only_rate_pct": 8.98,
+    "prevalence_gap_pp": 2.41,
+    "inpatient_prior_curve": [
+      {
+        "prior_inpatient": "0",
+        "n": 66242,
+        "rate_pct": 8.59
+      },
+      {
+        "prior_inpatient": "1",
+        "n": 18984,
+        "rate_pct": 13.25
+      },
+      {
+        "prior_inpatient": "2",
+        "n": 7300,
+        "rate_pct": 17.93
+      },
+      {
+        "prior_inpatient": "3",
+        "n": 3271,
+        "rate_pct": 21.03
+      },
+      {
+        "prior_inpatient": "4+",
+        "n": 3543,
+        "rate_pct": 31.36
+      }
+    ],
+    "age_decile_curve": [
+      {
+        "age_decile": "[0-10)",
+        "n": 160,
+        "rate_pct": 1.88
+      },
+      {
+        "age_decile": "[10-20)",
+        "n": 690,
+        "rate_pct": 5.8
+      },
+      {
+        "age_decile": "[20-30)",
+        "n": 1649,
+        "rate_pct": 14.31
+      },
+      {
+        "age_decile": "[30-40)",
+        "n": 3764,
+        "rate_pct": 11.26
+      },
+      {
+        "age_decile": "[40-50)",
+        "n": 9607,
+        "rate_pct": 10.66
+      },
+      {
+        "age_decile": "[50-60)",
+        "n": 17060,
+        "rate_pct": 9.77
+      },
+      {
+        "age_decile": "[60-70)",
+        "n": 22058,
+        "rate_pct": 11.3
+      },
+      {
+        "age_decile": "[70-80)",
+        "n": 25329,
+        "rate_pct": 12.06
+      },
+      {
+        "age_decile": "[80-90)",
+        "n": 16434,
+        "rate_pct": 12.57
+      },
+      {
+        "age_decile": "[90-100)",
+        "n": 2589,
+        "rate_pct": 11.9
+      }
+    ]
+  },
+  "models_benchmark": [
+    {
+      "model": "lace_clinical_rule",
+      "label_es": "Regla clínica LACE (proxy)",
+      "cohort": "all_eligible",
+      "roc_auc": 0.5974,
+      "pr_auc": 0.166,
+      "brier": 0.1007,
+      "ece": 0.002,
+      "log_loss": 0.3514,
+      "precision": 0.1794,
+      "recall": 0.2962,
+      "fpr": 0.1768,
+      "f1": 0.2234,
+      "threshold": 0.152,
+      "tp": 675,
+      "fn": 1604,
+      "fp": 3088,
+      "tn": 14378
+    },
+    {
+      "model": "clean_irls_platt",
+      "label_es": "IRLS L2 limpio + Platt",
+      "cohort": "all_eligible",
+      "roc_auc": 0.6505,
+      "pr_auc": 0.1968,
+      "brier": 0.0989,
+      "ece": 0.0065,
+      "log_loss": 0.3432,
+      "precision": 0.2224,
+      "recall": 0.2826,
+      "fpr": 0.1289,
+      "f1": 0.2489,
+      "threshold": 0.1663,
+      "tp": 644,
+      "fn": 1635,
+      "fp": 2252,
+      "tn": 15214
+    },
+    {
+      "model": "clean_gbt_platt",
+      "label_es": "GBT limpio d=3 + Platt",
+      "cohort": "all_eligible",
+      "roc_auc": 0.6508,
+      "pr_auc": 0.1933,
+      "brier": 0.099,
+      "ece": 0.0031,
+      "log_loss": 0.3432,
+      "precision": 0.2181,
+      "recall": 0.2778,
+      "fpr": 0.13,
+      "f1": 0.2443,
+      "threshold": 0.1633,
+      "tp": 633,
+      "fn": 1646,
+      "fp": 2270,
+      "tn": 15196
+    },
+    {
+      "model": "clean_gbt_pava",
+      "label_es": "GBT limpio d=3 + PAVA",
+      "cohort": "all_eligible",
+      "roc_auc": 0.6508,
+      "pr_auc": 0.1933,
+      "brier": 0.0991,
+      "ece": 0.0057,
+      "log_loss": 0.3444,
+      "precision": 0.2194,
+      "recall": 0.2716,
+      "fpr": 0.1261,
+      "f1": 0.2427,
+      "threshold": 0.1633,
+      "tp": 619,
+      "fn": 1660,
+      "fp": 2202,
+      "tn": 15264
+    },
+    {
+      "model": "index_patient_gbt_platt",
+      "label_es": "GBT solo visita índice",
+      "cohort": "index_only",
+      "roc_auc": 0.6315,
+      "pr_auc": 0.147,
+      "brier": 0.0814,
+      "ece": 0.0024,
+      "log_loss": 0.2968,
+      "precision": 0.1962,
+      "recall": 0.081,
+      "fpr": 0.0334,
+      "f1": 0.1147,
+      "threshold": 0.1633,
+      "tp": 103,
+      "fn": 1168,
+      "fp": 422,
+      "tn": 12215
+    }
+  ],
+  "calibration_comparison": {
+    "gbt_uncalibrated": {
+      "roc_auc": 0.6508,
+      "pr_auc": 0.1933,
+      "brier": 0.099,
+      "ece": 0.0027,
+      "log_loss": 0.3433,
+      "precision": 0.2198,
+      "recall": 0.269,
+      "fpr": 0.1246,
+      "f1": 0.2419,
+      "threshold": 0.1633,
+      "tp": 613,
+      "fn": 1666,
+      "fp": 2176,
+      "tn": 15290
+    },
+    "gbt_platt": {
+      "roc_auc": 0.6508,
+      "pr_auc": 0.1933,
+      "brier": 0.099,
+      "ece": 0.0031,
+      "log_loss": 0.3432,
+      "precision": 0.2181,
+      "recall": 0.2778,
+      "fpr": 0.13,
+      "f1": 0.2443,
+      "threshold": 0.1633,
+      "tp": 633,
+      "fn": 1646,
+      "fp": 2270,
+      "tn": 15196
+    },
+    "gbt_pava": {
+      "roc_auc": 0.6508,
+      "pr_auc": 0.1933,
+      "brier": 0.0991,
+      "ece": 0.0057,
+      "log_loss": 0.3444,
+      "precision": 0.2194,
+      "recall": 0.2716,
+      "fpr": 0.1261,
+      "f1": 0.2427,
+      "threshold": 0.1633,
+      "tp": 619,
+      "fn": 1660,
+      "fp": 2202,
+      "tn": 15264
+    }
+  },
+  "patient_leakage_audit": {
+    "leaked_test_encounters": 8310,
+    "total_random_test_encounters": 19868,
+    "leaked_test_patient_pct": 41.83,
+    "naive_row_split": {
+      "roc_auc": 0.6518,
+      "pr_auc": 0.1997,
+      "brier": 0.0992
+    },
+    "patient_disjoint_split": {
+      "roc_auc": 0.6492,
+      "pr_auc": 0.191,
+      "brier": 0.0991
+    },
+    "roc_inflation": 0.0026,
+    "pr_inflation": 0.0087
+  },
+  "group_cv_5fold": [
+    {
+      "model": "lace_clinical_rule",
+      "label_es": "Regla clínica LACE",
+      "n_folds": 5,
+      "roc_mean": 0.5997,
+      "roc_std": 0.0096,
+      "pr_mean": 0.1619,
+      "brier_mean": 0.0996,
+      "fold_rocs": [
+        0.6129,
+        0.6041,
+        0.601,
+        0.5896,
+        0.5911
+      ]
+    },
+    {
+      "model": "clean_irls_platt",
+      "label_es": "IRLS L2 limpio",
+      "n_folds": 5,
+      "roc_mean": 0.6529,
+      "roc_std": 0.0044,
+      "pr_mean": 0.1985,
+      "brier_mean": 0.0976,
+      "fold_rocs": [
+        0.6564,
+        0.6572,
+        0.6537,
+        0.6465,
+        0.6506
+      ]
+    },
+    {
+      "model": "clean_gbt_platt",
+      "label_es": "GBT limpio d=3",
+      "n_folds": 5,
+      "roc_mean": 0.6537,
+      "roc_std": 0.005,
+      "pr_mean": 0.1927,
+      "brier_mean": 0.0978,
+      "fold_rocs": [
+        0.659,
+        0.6582,
+        0.6534,
+        0.647,
+        0.6509
+      ]
+    }
+  ],
+  "conformal_sets": [
+    {
+      "method": "marginal_split",
+      "alpha": 0.1,
+      "target_coverage": 0.9,
+      "global_coverage": 0.8985,
+      "stay_y0_coverage": 1.0,
+      "readmit_y1_coverage": 0.1202,
+      "hitl_review_rate": 0.0548,
+      "hitl_count": 1082,
+      "auto_low_count": 18663,
+      "auto_low_precision": 0.8926,
+      "auto_high_count": 0,
+      "auto_high_precision": 0.0,
+      "empty_set_count": 0,
+      "quantiles": {
+        "q_global": 0.7738
+      }
+    },
+    {
+      "method": "mondrian_split",
+      "alpha": 0.1,
+      "target_coverage": 0.9,
+      "global_coverage": 0.901,
+      "stay_y0_coverage": 0.9018,
+      "readmit_y1_coverage": 0.8956,
+      "hitl_review_rate": 0.6677,
+      "hitl_count": 13184,
+      "auto_low_count": 4335,
+      "auto_low_precision": 0.9451,
+      "auto_high_count": 2226,
+      "auto_high_precision": 0.2291,
+      "empty_set_count": 0,
+      "quantiles": {
+        "q0_no_readmit": 0.1894,
+        "q1_readmit_lt30": 0.9328
+      }
+    }
+  ],
+  "clinical_roi": {
+    "n_holdout_discharges": 19745,
+    "n_readmits_lt30": 2279,
+    "optimal_threshold_p_star": 0.0847,
+    "assumptions": {
+      "readmission_cost_eur": 8500.0,
+      "intervention_cost_eur": 180.0,
+      "expected_rrr": 0.25,
+      "note": "Illustrative CMS HRRP-inspired transition-of-care P&L for educational comparison, not clinical guidance."
+    },
+    "policies": [
+      {
+        "policy": "no_intervention",
+        "label_es": "Sin intervención (baseline)",
+        "enrolled": 0,
+        "enrolled_pct": 0.0,
+        "readmits_captured": 0,
+        "capture_rate_pct": 0.0,
+        "expected_prevented": 0.0,
+        "program_cost_eur": 0.0,
+        "gross_savings_eur": 0.0,
+        "net_savings_eur": 0.0
+      },
+      {
+        "policy": "lace_top15_budget",
+        "label_es": "LACE Top-15% (cupo enfermería)",
+        "enrolled": 2962,
+        "enrolled_pct": 15.0,
+        "readmits_captured": 556,
+        "capture_rate_pct": 24.4,
+        "expected_prevented": 139.0,
+        "program_cost_eur": 533160.0,
+        "gross_savings_eur": 1181500.0,
+        "net_savings_eur": 648340.0
+      },
+      {
+        "policy": "ml_top15_budget",
+        "label_es": "ML GBT Top-15% (mismo cupo)",
+        "enrolled": 2962,
+        "enrolled_pct": 15.0,
+        "readmits_captured": 642,
+        "capture_rate_pct": 28.2,
+        "expected_prevented": 160.5,
+        "program_cost_eur": 533160.0,
+        "gross_savings_eur": 1364250.0,
+        "net_savings_eur": 831090.0
+      },
+      {
+        "policy": "ml_cost_optimal_unconstrained",
+        "label_es": "ML óptimo sin tope (p≥0.085)",
+        "enrolled": 11470,
+        "enrolled_pct": 58.1,
+        "readmits_captured": 1739,
+        "capture_rate_pct": 76.3,
+        "expected_prevented": 434.8,
+        "program_cost_eur": 2064600.0,
+        "gross_savings_eur": 3695375.0,
+        "net_savings_eur": 1630775.0
+      },
+      {
+        "policy": "mondrian_safe_triage",
+        "label_es": "Mondrian HITL (cupo flex 20%)",
+        "enrolled": 3949,
+        "enrolled_pct": 20.0,
+        "readmits_captured": 830,
+        "capture_rate_pct": 36.4,
+        "expected_prevented": 207.5,
+        "program_cost_eur": 710820.0,
+        "gross_savings_eur": 1763750.0,
+        "net_savings_eur": 1052930.0
+      }
+    ]
+  },
+  "fairness_audit": {
+    "threshold": 0.1633,
+    "target_fpr_cal": 0.1336,
+    "axes": [
+      {
+        "axis": "race",
+        "delta_fpr_pp": 8.97,
+        "delta_tpr_pp": 21.76,
+        "verdict": "REVIEW_REQUIRED",
+        "groups": [
+          {
+            "group": "AfricanAmerican",
+            "n": 3692,
+            "prev_lt30_pct": 11.67,
+            "roc_auc": 0.6491,
+            "tpr": 0.2738,
+            "fpr": 0.1444,
+            "ece": 0.0097
+          },
+          {
+            "group": "Asian",
+            "n": 142,
+            "prev_lt30_pct": 9.86,
+            "roc_auc": 0.7299,
+            "tpr": 0.3571,
+            "fpr": 0.0547,
+            "ece": 0.0367
+          },
+          {
+            "group": "Caucasian",
+            "n": 14806,
+            "prev_lt30_pct": 11.7,
+            "roc_auc": 0.6476,
+            "tpr": 0.2841,
+            "fpr": 0.1316,
+            "ece": 0.0029
+          },
+          {
+            "group": "Hispanic",
+            "n": 400,
+            "prev_lt30_pct": 10.75,
+            "roc_auc": 0.6896,
+            "tpr": 0.1395,
+            "fpr": 0.0896,
+            "ece": 0.019
+          },
+          {
+            "group": "Other/?",
+            "n": 705,
+            "prev_lt30_pct": 8.37,
+            "roc_auc": 0.673,
+            "tpr": 0.2034,
+            "fpr": 0.0619,
+            "ece": 0.0223
+          }
+        ]
+      },
+      {
+        "axis": "gender",
+        "delta_fpr_pp": 0.83,
+        "delta_tpr_pp": 0.29,
+        "verdict": "PASS",
+        "groups": [
+          {
+            "group": "Female",
+            "n": 10609,
+            "prev_lt30_pct": 11.59,
+            "roc_auc": 0.6482,
+            "tpr": 0.2764,
+            "fpr": 0.1338,
+            "ece": 0.002
+          },
+          {
+            "group": "Male",
+            "n": 9136,
+            "prev_lt30_pct": 11.48,
+            "roc_auc": 0.6537,
+            "tpr": 0.2793,
+            "fpr": 0.1255,
+            "ece": 0.0048
+          }
+        ]
+      },
+      {
+        "axis": "age_bracket",
+        "delta_fpr_pp": 1.36,
+        "delta_tpr_pp": 13.42,
+        "verdict": "PASS",
+        "groups": [
+          {
+            "group": "50-69",
+            "n": 7687,
+            "prev_lt30_pct": 10.58,
+            "roc_auc": 0.6621,
+            "tpr": 0.2841,
+            "fpr": 0.1242,
+            "ece": 0.0055
+          },
+          {
+            "group": "70+",
+            "n": 8867,
+            "prev_lt30_pct": 12.21,
+            "roc_auc": 0.622,
+            "tpr": 0.2392,
+            "fpr": 0.1322,
+            "ece": 0.0058
+          },
+          {
+            "group": "<50",
+            "n": 3191,
+            "prev_lt30_pct": 12.0,
+            "roc_auc": 0.6851,
+            "tpr": 0.3734,
+            "fpr": 0.1378,
+            "ece": 0.0133
+          }
+        ]
+      }
+    ],
+    "mitigation_age_bracket": {
+      "thresholds": {
+        "50-69": 0.1596,
+        "70+": 0.1645,
+        "<50": 0.1809
+      },
+      "delta_fpr_before_pp": 1.36,
+      "delta_fpr_after_pp": 0.54,
+      "verdict_after": "PASS",
+      "global_recall_before": 0.2778,
+      "global_recall_after": 0.2826,
+      "groups_after": [
+        {
+          "group": "50-69",
+          "threshold": 0.1596,
+          "tpr": 0.3137,
+          "fpr": 0.1331
+        },
+        {
+          "group": "70+",
+          "threshold": 0.1645,
+          "tpr": 0.2308,
+          "fpr": 0.1277
+        },
+        {
+          "group": "<50",
+          "threshold": 0.1809,
+          "tpr": 0.3629,
+          "fpr": 0.1296
+        }
+      ]
+    }
+  },
+  "geriatric_shift": {
+    "n_under70_train": 33235,
+    "n_geriatric_cal": 8906,
+    "n_geriatric_eval": 35446,
+    "under70_base_rate_pct": 10.6,
+    "geriatric_eval_base_rate_pct": 12.26,
+    "frozen_under70": {
+      "roc_auc": 0.6091,
+      "pr_auc": 0.1722,
+      "brier": 0.1061,
+      "ece": 0.0101,
+      "log_loss": 0.365,
+      "precision": 0.1813,
+      "recall": 0.337,
+      "fpr": 0.2127,
+      "f1": 0.2358,
+      "threshold": 0.15,
+      "tp": 1465,
+      "fn": 2882,
+      "fp": 6614,
+      "tn": 24485,
+      "mean_pred_pct": 11.89
+    },
+    "platt_recalibrated": {
+      "roc_auc": 0.6091,
+      "pr_auc": 0.1722,
+      "brier": 0.1059,
+      "ece": 0.0046,
+      "log_loss": 0.3643,
+      "precision": 0.1824,
+      "recall": 0.3326,
+      "fpr": 0.2084,
+      "f1": 0.2356,
+      "threshold": 0.15,
+      "tp": 1446,
+      "fn": 2901,
+      "fp": 6481,
+      "tn": 24618,
+      "mean_pred_pct": 12.1
+    },
+    "pava_recalibrated": {
+      "roc_auc": 0.6091,
+      "pr_auc": 0.1722,
+      "brier": 0.106,
+      "ece": 0.0091,
+      "log_loss": 0.3655,
+      "precision": 0.1778,
+      "recall": 0.3543,
+      "fpr": 0.2289,
+      "f1": 0.2368,
+      "threshold": 0.15,
+      "tp": 1540,
+      "fn": 2807,
+      "fp": 7119,
+      "tn": 23980,
+      "mean_pred_pct": 11.51
+    },
+    "ece_reduction_platt_pct": 54.5,
+    "note": "Zero tree retraining on Geriatric 70+; patient-disjoint recalibration only."
+  },
+  "permutation_importance": {
+    "n_eval": 6000,
+    "base_roc": 0.6476,
+    "base_pr": 0.175,
+    "features": [
+      {
+        "feature": "number_inpatient_log",
+        "label_es": "Ingresos previos (log)",
+        "group": "Prior Utilization",
+        "roc_drop_mean": 0.0753,
+        "roc_drop_std": 0.0132,
+        "pr_drop_mean": 0.045
+      },
+      {
+        "feature": "is_home_discharge",
+        "label_es": "Alta a domicilio",
+        "group": "Discharge & Labs",
+        "roc_drop_mean": 0.0268,
+        "roc_drop_std": 0.003,
+        "pr_drop_mean": 0.0073
+      },
+      {
+        "feature": "age_mid",
+        "label_es": "Edad media (decil)",
+        "group": "Inpatient Acuity",
+        "roc_drop_mean": 0.0045,
+        "roc_drop_std": 0.0009,
+        "pr_drop_mean": 0.0069
+      },
+      {
+        "feature": "number_emergency_log",
+        "label_es": "Urgencias previas (log)",
+        "group": "Prior Utilization",
+        "roc_drop_mean": 0.0036,
+        "roc_drop_std": 0.0006,
+        "pr_drop_mean": 0.0042
+      },
+      {
+        "feature": "is_snf_rehab_discharge",
+        "label_es": "Alta a residencia/rehab",
+        "group": "Discharge & Labs",
+        "roc_drop_mean": 0.003,
+        "roc_drop_std": 0.0017,
+        "pr_drop_mean": 0.0019
+      },
+      {
+        "feature": "number_diagnoses",
+        "label_es": "Diagnósticos codificados",
+        "group": "Inpatient Acuity",
+        "roc_drop_mean": 0.0028,
+        "roc_drop_std": 0.0016,
+        "pr_drop_mean": 0.002
+      },
+      {
+        "feature": "diag_circulatory",
+        "label_es": "Diag. circulatorio",
+        "group": "Primary Diagnosis",
+        "roc_drop_mean": 0.0027,
+        "roc_drop_std": 0.0005,
+        "pr_drop_mean": 0.0008
+      },
+      {
+        "feature": "diabetes_med",
+        "label_es": "Medicación diabetes",
+        "group": "Medication Regimen",
+        "roc_drop_mean": 0.0018,
+        "roc_drop_std": 0.0014,
+        "pr_drop_mean": 0.0002
+      },
+      {
+        "feature": "time_in_hospital",
+        "label_es": "Días de ingreso",
+        "group": "Inpatient Acuity",
+        "roc_drop_mean": 0.0016,
+        "roc_drop_std": 0.0011,
+        "pr_drop_mean": 0.0018
+      },
+      {
+        "feature": "a1c_tested",
+        "label_es": "HbA1c medida",
+        "group": "Discharge & Labs",
+        "roc_drop_mean": 0.0013,
+        "roc_drop_std": 0.0006,
+        "pr_drop_mean": 0.0012
+      },
+      {
+        "feature": "num_medications",
+        "label_es": "Número de fármacos",
+        "group": "Inpatient Acuity",
+        "roc_drop_mean": 0.0008,
+        "roc_drop_std": 0.0006,
+        "pr_drop_mean": 0.0011
+      },
+      {
+        "feature": "diag_respiratory",
+        "label_es": "Diag. respiratorio",
+        "group": "Primary Diagnosis",
+        "roc_drop_mean": 0.0007,
+        "roc_drop_std": 0.0007,
+        "pr_drop_mean": 0.0008
+      },
+      {
+        "feature": "num_lab_procedures",
+        "label_es": "Pruebas de laboratorio",
+        "group": "Inpatient Acuity",
+        "roc_drop_mean": 0.0006,
+        "roc_drop_std": 0.0004,
+        "pr_drop_mean": -0.0006
+      },
+      {
+        "feature": "insulin_changed",
+        "label_es": "Cambio dosis insulina",
+        "group": "Medication Regimen",
+        "roc_drop_mean": 0.0006,
+        "roc_drop_std": 0.001,
+        "pr_drop_mean": 0.0005
+      },
+      {
+        "feature": "num_procedures",
+        "label_es": "Procedimientos",
+        "group": "Inpatient Acuity",
+        "roc_drop_mean": 0.0003,
+        "roc_drop_std": 0.0001,
+        "pr_drop_mean": -0.0002
+      },
+      {
+        "feature": "is_urgent_adm",
+        "label_es": "Ingreso urgente",
+        "group": "Inpatient Acuity",
+        "roc_drop_mean": 0.0,
+        "roc_drop_std": 0.0,
+        "pr_drop_mean": 0.0
+      },
+      {
+        "feature": "a1c_high",
+        "label_es": "HbA1c elevada (>7%)",
+        "group": "Discharge & Labs",
+        "roc_drop_mean": 0.0,
+        "roc_drop_std": 0.0,
+        "pr_drop_mean": 0.0
+      },
+      {
+        "feature": "glu_high",
+        "label_es": "Glucemia elevada (>200)",
+        "group": "Discharge & Labs",
+        "roc_drop_mean": 0.0,
+        "roc_drop_std": 0.0,
+        "pr_drop_mean": 0.0
+      },
+      {
+        "feature": "insulin_prescribed",
+        "label_es": "Insulina pautada",
+        "group": "Medication Regimen",
+        "roc_drop_mean": -0.0,
+        "roc_drop_std": 0.0001,
+        "pr_drop_mean": 0.0002
+      },
+      {
+        "feature": "med_changed",
+        "label_es": "Cambio medicación",
+        "group": "Medication Regimen",
+        "roc_drop_mean": 0.0,
+        "roc_drop_std": 0.0,
+        "pr_drop_mean": 0.0
+      },
+      {
+        "feature": "is_emergency_adm",
+        "label_es": "Ingreso por urgencias",
+        "group": "Inpatient Acuity",
+        "roc_drop_mean": -0.0001,
+        "roc_drop_std": 0.0001,
+        "pr_drop_mean": -0.0002
+      },
+      {
+        "feature": "number_outpatient_log",
+        "label_es": "Visitas ambulatorias prev. (log)",
+        "group": "Prior Utilization",
+        "roc_drop_mean": -0.0002,
+        "roc_drop_std": 0.0003,
+        "pr_drop_mean": 0.0001
+      }
+    ]
+  },
+  "example_discharge_explanation": {
+    "encounter_id": 369705920,
+    "age_bracket": "70+",
+    "actual_readmit_lt30": 0,
+    "explanation": {
+      "base_log_odds": -2.16319,
+      "raw_logit": -1.15654,
+      "p_readmit_lt30": 0.2295,
+      "mondrian_zone": "AUTO_HIGH_RISK",
+      "contributions": [
+        {
+          "feature": "age_mid",
+          "label_es": "Edad media (decil)",
+          "group": "Inpatient Acuity",
+          "value": 75.0,
+          "contribution_log_odds": 0.01753
+        },
+        {
+          "feature": "time_in_hospital",
+          "label_es": "Días de ingreso",
+          "group": "Inpatient Acuity",
+          "value": 2.0,
+          "contribution_log_odds": -0.01144
+        },
+        {
+          "feature": "num_lab_procedures",
+          "label_es": "Pruebas de laboratorio",
+          "group": "Inpatient Acuity",
+          "value": 56.0,
+          "contribution_log_odds": 0.01605
+        },
+        {
+          "feature": "num_procedures",
+          "label_es": "Procedimientos",
+          "group": "Inpatient Acuity",
+          "value": 0.0,
+          "contribution_log_odds": 0.01944
+        },
+        {
+          "feature": "num_medications",
+          "label_es": "Número de fármacos",
+          "group": "Inpatient Acuity",
+          "value": 14.0,
+          "contribution_log_odds": -0.009
+        },
+        {
+          "feature": "number_outpatient_log",
+          "label_es": "Visitas ambulatorias prev. (log)",
+          "group": "Prior Utilization",
+          "value": 0.0,
+          "contribution_log_odds": -0.00134
+        },
+        {
+          "feature": "number_emergency_log",
+          "label_es": "Urgencias previas (log)",
+          "group": "Prior Utilization",
+          "value": 0.693,
+          "contribution_log_odds": 0.13078
+        },
+        {
+          "feature": "number_inpatient_log",
+          "label_es": "Ingresos previos (log)",
+          "group": "Prior Utilization",
+          "value": 1.099,
+          "contribution_log_odds": 0.56306
+        },
+        {
+          "feature": "number_diagnoses",
+          "label_es": "Diagnósticos codificados",
+          "group": "Inpatient Acuity",
+          "value": 5.0,
+          "contribution_log_odds": -0.06336
+        },
+        {
+          "feature": "is_emergency_adm",
+          "label_es": "Ingreso por urgencias",
+          "group": "Inpatient Acuity",
+          "value": 0.0,
+          "contribution_log_odds": -0.04702
+        },
+        {
+          "feature": "is_urgent_adm",
+          "label_es": "Ingreso urgente",
+          "group": "Inpatient Acuity",
+          "value": 1.0,
+          "contribution_log_odds": 0.05615
+        },
+        {
+          "feature": "is_home_discharge",
+          "label_es": "Alta a domicilio",
+          "group": "Discharge & Labs",
+          "value": 0.0,
+          "contribution_log_odds": 0.1942
+        },
+        {
+          "feature": "is_snf_rehab_discharge",
+          "label_es": "Alta a residencia/rehab",
+          "group": "Discharge & Labs",
+          "value": 1.0,
+          "contribution_log_odds": 0.14108
+        },
+        {
+          "feature": "a1c_tested",
+          "label_es": "HbA1c medida",
+          "group": "Discharge & Labs",
+          "value": 0.0,
+          "contribution_log_odds": 0.03155
+        },
+        {
+          "feature": "a1c_high",
+          "label_es": "HbA1c elevada (>7%)",
+          "group": "Discharge & Labs",
+          "value": 0.0,
+          "contribution_log_odds": -0.01033
+        },
+        {
+          "feature": "glu_high",
+          "label_es": "Glucemia elevada (>200)",
+          "group": "Discharge & Labs",
+          "value": 0.0,
+          "contribution_log_odds": -0.00406
+        },
+        {
+          "feature": "insulin_prescribed",
+          "label_es": "Insulina pautada",
+          "group": "Medication Regimen",
+          "value": 1.0,
+          "contribution_log_odds": 0.01945
+        },
+        {
+          "feature": "insulin_changed",
+          "label_es": "Cambio dosis insulina",
+          "group": "Medication Regimen",
+          "value": 0.0,
+          "contribution_log_odds": -0.02369
+        },
+        {
+          "feature": "med_changed",
+          "label_es": "Cambio medicación",
+          "group": "Medication Regimen",
+          "value": 1.0,
+          "contribution_log_odds": -0.04341
+        },
+        {
+          "feature": "diabetes_med",
+          "label_es": "Medicación diabetes",
+          "group": "Medication Regimen",
+          "value": 1.0,
+          "contribution_log_odds": 0.02869
+        },
+        {
+          "feature": "diag_circulatory",
+          "label_es": "Diag. circulatorio",
+          "group": "Primary Diagnosis",
+          "value": 0.0,
+          "contribution_log_odds": -0.02119
+        },
+        {
+          "feature": "diag_respiratory",
+          "label_es": "Diag. respiratorio",
+          "group": "Primary Diagnosis",
+          "value": 0.0,
+          "contribution_log_odds": 0.02351
+        }
+      ],
+      "top_risk_drivers": [
+        {
+          "feature": "number_inpatient_log",
+          "label_es": "Ingresos previos (log)",
+          "group": "Prior Utilization",
+          "value": 1.099,
+          "contribution_log_odds": 0.56306
+        },
+        {
+          "feature": "is_home_discharge",
+          "label_es": "Alta a domicilio",
+          "group": "Discharge & Labs",
+          "value": 0.0,
+          "contribution_log_odds": 0.1942
+        },
+        {
+          "feature": "is_snf_rehab_discharge",
+          "label_es": "Alta a residencia/rehab",
+          "group": "Discharge & Labs",
+          "value": 1.0,
+          "contribution_log_odds": 0.14108
+        },
+        {
+          "feature": "number_emergency_log",
+          "label_es": "Urgencias previas (log)",
+          "group": "Prior Utilization",
+          "value": 0.693,
+          "contribution_log_odds": 0.13078
+        },
+        {
+          "feature": "is_urgent_adm",
+          "label_es": "Ingreso urgente",
+          "group": "Inpatient Acuity",
+          "value": 1.0,
+          "contribution_log_odds": 0.05615
+        }
+      ],
+      "top_protective_drivers": [
+        {
+          "feature": "number_diagnoses",
+          "label_es": "Diagnósticos codificados",
+          "group": "Inpatient Acuity",
+          "value": 5.0,
+          "contribution_log_odds": -0.06336
+        },
+        {
+          "feature": "is_emergency_adm",
+          "label_es": "Ingreso por urgencias",
+          "group": "Inpatient Acuity",
+          "value": 0.0,
+          "contribution_log_odds": -0.04702
+        },
+        {
+          "feature": "med_changed",
+          "label_es": "Cambio medicación",
+          "group": "Medication Regimen",
+          "value": 1.0,
+          "contribution_log_odds": -0.04341
+        },
+        {
+          "feature": "insulin_changed",
+          "label_es": "Cambio dosis insulina",
+          "group": "Medication Regimen",
+          "value": 0.0,
+          "contribution_log_odds": -0.02369
+        },
+        {
+          "feature": "diag_circulatory",
+          "label_es": "Diag. circulatorio",
+          "group": "Primary Diagnosis",
+          "value": 0.0,
+          "contribution_log_odds": -0.02119
+        }
+      ],
+      "educational_checklist": [
+        "Paciente con ingresos previos recientes: valorar llamada estructurada de transición a 48–72 h.",
+        "HbA1c no registrada en el encuentro: revisar seguimiento analítico en Atención Primaria.",
+        "Cambio de pauta terapéutica: priorizar conciliación farmacológica y educación al alta.",
+        "Alta a centro sociosanitario/rehabilitación: confirmar informe clínico compartido."
+      ],
+      "disclaimer": "Educational decision-support simulation only — NOT medical advice or a certified medical device."
+    }
+  },
+  "sqlite_ledger_rows": 65,
+  "sqlite_ledger_valid": true,
+  "sqlite_ledger_head": "199acfdffaca4edfafa9faa7b922b95fdad69bf1410aa9e4f61b1919a0474e13"
+}

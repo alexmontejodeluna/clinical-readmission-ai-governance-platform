@@ -1,0 +1,9 @@
+.venv/
+.tmp_pytest/
+.pytest_cache/
+__pycache__/
+*.py[cod]
+*.egg-info/
+results/warehouse.sqlite
+.DS_Store
+Thumbs.db

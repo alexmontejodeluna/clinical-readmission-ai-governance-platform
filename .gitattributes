@@ -1,0 +1,4 @@
+*.gz binary
+results/*.csv -text
+*.sqlite binary
+*.png binary
